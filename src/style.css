@@ -1,0 +1,148 @@
+:root {
+  color: #17221d;
+  background: #f4f1e8;
+  font-family: Inter, ui-sans-serif, system-ui, sans-serif;
+  font-synthesis: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+main {
+  width: min(760px, calc(100% - 32px));
+  margin: 48px auto 80px;
+}
+
+header {
+  padding: 32px;
+  color: #f8f4e9;
+  background: #10231b;
+  border-radius: 20px;
+}
+
+h1 {
+  margin: 4px 0 12px;
+  font-family: Georgia, serif;
+  font-size: clamp(2.4rem, 8vw, 4.6rem);
+  line-height: 0.95;
+}
+
+h2 {
+  margin-top: 0;
+  font-family: Georgia, serif;
+}
+
+.eyebrow {
+  margin: 0;
+  color: #b7d6c5;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+section {
+  margin-top: 18px;
+  padding: 24px;
+  background: #fffdf7;
+  border: 1px solid #dcd6c8;
+  border-radius: 16px;
+}
+
+label,
+button,
+select,
+input,
+textarea {
+  display: block;
+  width: 100%;
+}
+
+label {
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+select,
+input,
+textarea {
+  margin-bottom: 12px;
+  padding: 12px;
+  color: inherit;
+  background: white;
+  border: 1px solid #aaa495;
+  border-radius: 8px;
+  font: inherit;
+}
+
+button {
+  padding: 12px 16px;
+  color: white;
+  background: #176b45;
+  border: 0;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
+button.secondary {
+  color: #71362c;
+  background: #f1d9d2;
+}
+
+progress {
+  width: 100%;
+  margin: 14px 0 8px;
+}
+
+.status {
+  padding: 12px;
+  background: #dcecdf;
+  border-radius: 8px;
+}
+
+.error {
+  color: #7a281f;
+  background: #f4d8d4;
+}
+
+.muted {
+  margin-top: 10px;
+  color: #625e56;
+  font-size: 0.9rem;
+}
+
+.matches {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 14px 0;
+}
+
+.matches span {
+  padding: 5px 9px;
+  background: #e4eee7;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+
+pre {
+  min-height: 120px;
+  padding: 16px;
+  overflow: auto;
+  white-space: pre-wrap;
+  background: #17221d;
+  color: #ecf4ef;
+  border-radius: 10px;
+}

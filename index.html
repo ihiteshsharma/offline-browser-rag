@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Provision a model once, index local documents, and run RAG without a server."
+    />
+    <title>Offline Browser RAG</title>
+  </head>
+  <body>
+    <main>
+      <header>
+        <p class="eyebrow">Local-first retrieval lab</p>
+        <h1>Offline Browser RAG</h1>
+        <p>
+          Download a compatible model once, index local documents, and ask
+          cited questions without sending documents to a server.
+        </p>
+      </header>
+
+      <section aria-labelledby="status-heading">
+        <h2 id="status-heading">1. Check the browser</h2>
+        <div id="capabilities" class="status" role="status">Checking…</div>
+        <div id="storage" class="muted"></div>
+      </section>
+
+      <section aria-labelledby="model-heading">
+        <h2 id="model-heading">2. Provision a generation model</h2>
+        <label for="model">Compatible WebLLM model</label>
+        <select id="model">
+          <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">
+            Qwen 2.5 0.5B — smaller
+          </option>
+          <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">
+            Llama 3.2 1B — larger
+          </option>
+        </select>
+        <button id="provision" type="button">Download and load model</button>
+        <progress id="model-progress" max="1" value="0"></progress>
+        <div id="model-status" class="muted" role="status">
+          The first run requires a network connection.
+        </div>
+      </section>
+
+      <section aria-labelledby="docs-heading">
+        <h2 id="docs-heading">3. Index local documents</h2>
+        <label for="documents">Choose two to five TXT, Markdown, PDF, or DOCX files</label>
+        <input
+          id="documents"
+          type="file"
+          accept=".md,.txt,.pdf,.docx,text/plain,text/markdown,application/pdf,application/vnd.openxmlformats-officedocument.wordprocessingml.document"
+          multiple
+        />
+        <button id="index" type="button">Create local index</button>
+        <div id="index-status" class="muted" role="status"></div>
+      </section>
+
+      <section aria-labelledby="query-heading">
+        <h2 id="query-heading">4. Ask a cited question</h2>
+        <label for="question">Question</label>
+        <textarea id="question" rows="3">When is priority support available?</textarea>
+        <button id="ask" type="button">Retrieve and answer</button>
+        <div id="retrieval" class="matches" aria-live="polite"></div>
+        <pre id="answer" aria-live="polite">The answer will appear here.</pre>
+      </section>
+
+      <section aria-labelledby="cleanup-heading">
+        <h2 id="cleanup-heading">Cleanup</h2>
+        <button id="clear" class="secondary" type="button">
+          Delete documents and vectors
+        </button>
+        <p class="muted">
+          Use the browser’s site-data controls to remove downloaded model
+          artifacts and the offline application cache.
+        </p>
+      </section>
+    </main>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
